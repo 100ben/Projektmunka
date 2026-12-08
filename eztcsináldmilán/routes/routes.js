@@ -1,7 +1,9 @@
-const controller = require("../controller/controller")
-const express = require("express")
-const router = express.Router()
+const express = require("express");
+const controller = require("../controller/controller");
 
-router.get('/example', controller.getExample)
+const router = express.Router();
 
-module.exports = router
+router.get("/products", controller.getProducts);
+router.get("/example", controller.getProducts);
+
+module.exports = router;
