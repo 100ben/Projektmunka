@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10231d">
+  <title>Kamrapp – Bejelentkezés</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #0d1b17;
+      --panel: rgba(22, 43, 35, .88);
+      --panel-border: rgba(220, 244, 224, .12);
+      --text: #f3f7ef;
+      --muted: #a7b8aa;
+      --green: #b7e27b;
+      --green-dark: #8fc45c;
+      --field: rgba(5, 17, 13, .52);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      background:
+        radial-gradient(ellipse at 18% 18%, rgba(111, 157, 83, .20), transparent 34%),
+        radial-gradient(ellipse at 86% 82%, rgba(44, 111, 83, .22), transparent 38%),
+        linear-gradient(135deg, #0a1713 0%, #14271f 52%, #0c1b16 100%);
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(183, 226, 123, .08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    body::before { top: -190px; right: -110px; box-shadow: 0 0 0 38px rgba(183,226,123,.025), 0 0 0 78px rgba(183,226,123,.018); }
+    body::after { bottom: -240px; left: -150px; box-shadow: 0 0 0 42px rgba(183,226,123,.025), 0 0 0 88px rgba(183,226,123,.018); }
+
+    .layout {
+      width: min(100%, 980px);
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      border: 1px solid var(--panel-border);
+      border-radius: 28px;
+      background: rgba(14, 31, 24, .72);
+      box-shadow: 0 30px 90px rgba(0,0,0,.38);
+      backdrop-filter: blur(18px);
+    }
+
+    .intro {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px;
+      background:
+        linear-gradient(145deg, rgba(183,226,123,.13), transparent 55%),
+        linear-gradient(160deg, #1c3a2d, #12271f 72%);
+      border-right: 1px solid var(--panel-border);
+      overflow: hidden;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 23px;
+      letter-spacing: -.8px;
+    }
+    .brand-mark {
+      width: 42px; height: 42px;
+      display: grid; place-items: center;
+      border-radius: 14px;
+      color: #172719;
+      background: var(--green);
+      box-shadow: 0 8px 24px rgba(183,226,123,.2);
+    }
+    .brand-mark svg { width: 24px; height: 24px; }
+
+    .intro-copy { max-width: 390px; margin: 60px 0 45px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--green); }
+    h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(34px, 4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      margin-bottom: 18px;
+    }
+    h2 span { color: var(--green); }
+    .intro-copy p { color: #b6c8b9; font-size: 15px; line-height: 1.8; max-width: 340px; }
+
+    .feature-list { display: grid; gap: 15px; }
+    .feature {
+      display: flex; align-items: center; gap: 12px;
+      color: #d7e3d6; font-size: 13px;
+    }
+    .feature-icon {
+      width: 30px; height: 30px; display: grid; place-items: center;
+      flex: 0 0 30px; border-radius: 10px;
+      color: var(--green); background: rgba(183,226,123,.11);
+      font-size: 15px;
+    }
+    .intro-foot { color: #789080; font-size: 11px; margin-top: 40px; }
+
+    .form-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 56px clamp(28px, 5vw, 62px);
+      background: rgba(12, 27, 21, .46);
+    }
+    .form-heading { margin-bottom: 34px; }
+    .form-heading .mini { color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+    h1 { font-family: 'Manrope', sans-serif; font-size: 30px; letter-spacing: -1px; margin-bottom: 9px; }
+    .form-heading p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .input-group { margin-bottom: 21px; }
+    .input-group label, .user-type legend {
+      display: block; color: #dce8dc; font-size: 12px; font-weight: 700; margin-bottom: 9px;
+    }
+    .input-wrap { position: relative; }
+    .input-wrap svg {
+      position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+      width: 18px; height: 18px; color: #789080; pointer-events: none;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%; height: 52px; padding: 0 15px 0 45px;
+      color: var(--text); background: var(--field);
+      border: 1px solid rgba(207,230,209,.14); border-radius: 12px;
+      font: inherit; font-size: 14px; outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    input::placeholder { color: #718477; }
+    input:focus { border-color: var(--green-dark); background: rgba(7,22,15,.8); box-shadow: 0 0 0 4px rgba(183,226,123,.10); }
+
+    .user-type { border: 0; margin: 27px 0 28px; }
+    .role-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .radio-option {
+      min-height: 51px; display: flex; align-items: center; gap: 10px;
+      padding: 0 13px; border: 1px solid rgba(207,230,209,.14);
+      border-radius: 12px; background: rgba(5,17,13,.34);
+      color: #c3d1c4; font-size: 13px; cursor: pointer;
+      transition: .2s;
+    }
+    .radio-option:has(input:checked) {
+      color: var(--green); border-color: rgba(183,226,123,.65);
+      background: rgba(183,226,123,.09);
+    }
+    .radio-option input { accent-color: var(--green-dark); width: 15px; height: 15px; }
+
+    button {
+      width: 100%; height: 53px; border: 0; border-radius: 12px;
+      color: #172719; background: var(--green);
+      font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 800;
+      cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s;
+      box-shadow: 0 10px 24px rgba(153,204,97,.16);
+    }
+    button:hover { background: #c8ef91; transform: translateY(-2px); box-shadow: 0 14px 28px rgba(153,204,97,.22); }
+    button:active { transform: translateY(0); }
+    .register { text-align: center; margin-top: 23px; color: #91a495; font-size: 12px; }
+    .register a { color: var(--green); font-weight: 700; text-decoration: none; margin-left: 4px; }
+    .register a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; max-width: 470px; min-height: auto; }
+      .intro { padding: 30px 30px 26px; border-right: 0; border-bottom: 1px solid var(--panel-border); }
+      .intro-copy { margin: 38px 0 28px; }
+      h2 { font-size: 35px; }
+      .feature-list { grid-template-columns: 1fr; gap: 10px; }
+      .intro-foot { margin-top: 25px; }
+      .form-side { padding: 38px 30px 42px; }
+    }
+    @media (max-width: 390px) {
+      .role-options { grid-template-columns: 1fr; }
+      .intro, .form-side { padding-left: 22px; padding-right: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <section class="intro" aria-label="Kamrapp bemutatása">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8.5 12 4l8 4.5v10L12 23l-8-4.5z" transform="translate(0 -1.5)"/>
+            <path d="M4.5 7.5 12 12l7.5-4.5M12 12v8"/>
+            <path d="M8.5 5.9 16 10.3"/>
+          </svg>
+        </span>
+        kamrapp
+      </div>
+
+      <div class="intro-copy">
+        <div class="eyebrow">Okosabb háztartás</div>
+        <h2>A kamrád, <span>kézben tartva.</span></h2>
+        <p>Kövesd a készleteidet, figyeld a lejárati dátumokat, és tudd mindig, mi hiányzik otthonról.</p>
+      </div>
+
+      <div>
+        <div class="feature-list">
+          <div class="feature"><span class="feature-icon">✓</span> Átlátható otthoni készlet</div>
+          <div class="feature"><span class="feature-icon">◷</span> Figyelmeztetés a lejáró termékekre</div>
+          <div class="feature"><span class="feature-icon">⌂</span> Egyszerűbb bevásárlás és kiszállítás</div>
+        </div>
+        <div class="intro-foot">KEVESEBB PAZARLÁS. TÖBB TUDATOSSÁG.</div>
+      </div>
+    </section>
+
+    <section class="form-side">
+      <header class="form-heading">
+        <div class="mini">Üdv újra itt!</div>
+        <h1>Bejelentkezés</h1>
+        <p>Lépj be a Kamrapp-fiókodba a folytatáshoz.</p>
+      </header>
+
+      <form action="login.php" method="POST">
+        <div class="input-group">
+          <label for="nev">Felhasználónév</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
+            <input type="text" id="nev" name="nev" placeholder="Add meg a felhasználóneved" autocomplete="username" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="jelszo">Jelszó</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+            <input type="password" id="jelszo" name="jelszo" placeholder="Add meg a jelszavad" autocomplete="current-password" required>
+          </div>
+        </div>
+
+        <fieldset class="user-type">
+          <legend>Hogyan használod a Kamrappot?</legend>
+          <div class="role-options">
+            <label class="radio-option" for="vevo">
+              <input type="radio" id="vevo" name="felhasznalo_tipus" value="v" required>
+              Vevő vagyok
+            </label>
+            <label class="radio-option" for="futar">
+              <input type="radio" id="futar" name="felhasznalo_tipus" value="f" required>
+              Futár vagyok
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit">Belépés a fiókomba <span aria-hidden="true">→</span></button>
+        <div class="register">Még nincs fiókod? <a href="index2.html">Regisztráció</a></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
