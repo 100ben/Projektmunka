@@ -1,6 +1,15 @@
-const model = require("../model/model")
+const model = require("../model/model");
 
-exports.getExample = async (req, res) => {
-    const example = await model.example()
-    res.json(example)
-}
+exports.getProducts = async (req, res, next) => {
+  try {
+    const products = await model.getAllProducts();
+
+    return res.status(200).json({
+      success: true,
+      count: products.length,
+      data: products,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
