@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamrapp – Futár felület</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:34px 18px;background:linear-gradient(135deg,#0a1713,#14271f 55%,#0c1b16);color:#f3f7ef;font-family:'DM Sans',sans-serif}.wrap{max-width:900px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.brand{font:800 23px 'Manrope',sans-serif}.brand span{color:#b7e27b}button{border:1px solid #ffffff20;background:#ffffff0b;color:#eff7ed;border-radius:10px;padding:11px 16px;cursor:pointer}.panel{padding:30px;border:1px solid #dcefd51c;border-radius:20px;background:#10251c}.muted{color:#a7b8aa;line-height:1.7}h1{font:800 29px 'Manrope',sans-serif;margin:0 0 8px}.tag{display:inline-block;margin:15px 0;padding:7px 11px;color:#b7e27b;background:#b7e27b15;border:1px solid #b7e27b35;border-radius:999px;font-size:12px}
+  </style>
+</head>
+<body><main class="wrap">
+  <header class="top"><div class="brand">⌂ <span>kamrapp</span></div><button id="logout">Kijelentkezés</button></header>
+  <section class="panel"><div class="tag">FUTÁR FELÜLET</div><h1>Üdv a Kamrappban!</h1><p class="muted" id="welcome">Felhasználói adatok betöltése...</p><p class="muted">A bejelentkezés és a futár szerepkör ellenőrzése működik. A futárnak kiosztott rendelések táblázata még nincs benne az adatbázisban, ezért ez a felület egyelőre a belépési céloldal.</p></section>
+</main>
+<script>
+(async function(){try{const response=await fetch('/api/auth/me');if(!response.ok){window.location.replace('/index.html');return;}const result=await response.json();if(result.user.felhasznalo_tipus!=='f'){window.location.replace('/vevo.html');return;}document.getElementById('welcome').textContent=`Bejelentkezve: ${result.user.nev}`;}catch(error){window.location.replace('/index.html');}})();
+document.getElementById('logout').addEventListener('click',async()=>{await fetch('/api/auth/logout',{method:'POST'});window.location.assign('/index.html');});
+</script></body></html>

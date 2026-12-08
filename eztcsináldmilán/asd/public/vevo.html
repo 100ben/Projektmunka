@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamrapp – Vevői felület</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:34px 18px;background:linear-gradient(135deg,#0a1713,#14271f 55%,#0c1b16);color:#f3f7ef;font-family:'DM Sans',sans-serif}.wrap{max-width:1000px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.brand{font:800 23px 'Manrope',sans-serif}.brand span{color:#b7e27b}button{border:1px solid #ffffff20;background:#ffffff0b;color:#eff7ed;border-radius:10px;padding:11px 16px;cursor:pointer}.panel{padding:28px;border:1px solid #dcefd51c;border-radius:20px;background:#10251c}.muted{color:#a7b8aa}.table-wrap{overflow-x:auto;margin-top:20px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:13px;border-bottom:1px solid #ffffff15;font-size:13px}th{color:#b7e27b;font-weight:700}h1{font:800 29px 'Manrope',sans-serif;margin:0 0 8px}.status{color:#b7e27b;font-size:13px;margin:12px 0}.empty{padding:22px;text-align:center;color:#a7b8aa}
+  </style>
+</head>
+<body><main class="wrap">
+  <header class="top"><div class="brand">⌂ <span>kamrapp</span></div><button id="logout">Kijelentkezés</button></header>
+  <section class="panel"><h1>Saját kamrám</h1><p class="muted" id="welcome">Felhasználói adatok betöltése...</p><div class="status" id="status"></div>
+    <div class="table-wrap"><table><thead><tr><th>Termék</th><th>Mennyiség</th><th>Lejárat</th><th>Allergének</th><th>Vegán</th></tr></thead><tbody id="products"></tbody></table></div>
+    <div class="empty" id="empty" hidden>Még nincs termék rögzítve a kamrádban.</div>
+  </section>
+</main>
+<script>
+(async function(){
+  const welcome=document.getElementById('welcome');
+  const status=document.getElementById('status');
+  const tbody=document.getElementById('products');
+  const empty=document.getElementById('empty');
+  try{
+    const meResponse=await fetch('/api/auth/me');
+    if(!meResponse.ok){window.location.replace('/index.html');return;}
+    const me=await meResponse.json();
+    if(me.user.felhasznalo_tipus!=='v'){window.location.replace('/futar.html');return;}
+    welcome.textContent=`Bejelentkezve: ${me.user.nev}`;
+    const productResponse=await fetch('/api/products');
+    const result=await productResponse.json();
+    if(!productResponse.ok)throw new Error(result.message||'Nem sikerült betölteni a készletet.');
+    status.textContent=`Nyilvántartott termékek: ${result.count}`;
+    if(!result.data.length){empty.hidden=false;return;}
+    result.data.forEach(product=>{
+      const row=document.createElement('tr');
+      const values=[product.termek_nev,`${product.mennyiseg ?? ''} ${product.mertekegyseg ?? ''}`.trim(),product.lejarat||'Nincs megadva',product.allergenek||'Nincs megadva',Number(product.vegan_e)===1?'Igen':'Nem'];
+      values.forEach(value=>{const cell=document.createElement('td');cell.textContent=value;row.appendChild(cell);});
+      tbody.appendChild(row);
+    });
+  }catch(error){status.textContent=error.message||'Hiba történt a betöltéskor.';}
+})();
+document.getElementById('logout').addEventListener('click',async()=>{await fetch('/api/auth/logout',{method:'POST'});window.location.assign('/index.html');});
+</script></body></html>

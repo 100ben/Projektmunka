@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10231d">
+  <title>Kamrapp – Bejelentkezés</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--text:#f3f7ef;--muted:#a7b8aa;--green:#b7e27b;--field:rgba(5,17,13,.52)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;display:grid;place-items:center;padding:30px 16px;color:var(--text);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 18% 18%,rgba(111,157,83,.2),transparent 34%),radial-gradient(ellipse at 86% 82%,rgba(44,111,83,.22),transparent 38%),linear-gradient(135deg,#0a1713,#14271f 52%,#0c1b16)}
+    .layout{width:min(100%,950px);min-height:570px;display:grid;grid-template-columns:1.03fr .97fr;overflow:hidden;border:1px solid rgba(220,244,224,.12);border-radius:27px;background:rgba(14,31,24,.82);box-shadow:0 30px 90px #0006;backdrop-filter:blur(16px)}
+    .intro{padding:48px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(183,226,123,.13),transparent 55%),linear-gradient(160deg,#1c3a2d,#12271f 72%);border-right:1px solid rgba(220,244,224,.12)}
+    .brand{font:800 23px 'Manrope',sans-serif;letter-spacing:-.8px;display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:14px;background:var(--green);color:#172719;display:grid;place-items:center;font-size:23px}
+    .copy{margin:65px 0 50px}.eyebrow,.mini{color:var(--green);font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:17px}
+    h2{font:800 clamp(34px,4vw,48px)/1.12 'Manrope',sans-serif;letter-spacing:-2px;margin-bottom:18px}h2 span{color:var(--green)}.copy p{color:#b6c8b9;line-height:1.8;font-size:14px;max-width:340px}
+    .features{display:grid;gap:15px;color:#d7e3d6;font-size:13px}.features span{color:var(--green);margin-right:9px}.foot{font-size:10px;letter-spacing:1px;color:#789080;margin-top:35px}
+    .form-side{padding:56px clamp(28px,5vw,62px);display:flex;flex-direction:column;justify-content:center}.mini{margin-bottom:11px}h1{font:800 30px 'Manrope',sans-serif;letter-spacing:-1px;margin-bottom:8px}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:30px}
+    .notice{display:none;padding:11px 13px;border-radius:10px;font-size:12px;line-height:1.5;margin:-12px 0 18px}.notice.show{display:block}.error{color:#ffd4ce;background:rgba(190,66,54,.16);border:1px solid rgba(255,130,115,.25)}.success{color:#d9f5b5;background:rgba(143,196,92,.13);border:1px solid rgba(183,226,123,.25)}
+    .group{margin-bottom:19px}.group label,legend{display:block;color:#dce8dc;font-size:12px;font-weight:700;margin-bottom:9px}.input{width:100%;height:51px;padding:0 15px;color:var(--text);background:var(--field);border:1px solid rgba(207,230,209,.14);border-radius:11px;font:14px 'DM Sans',sans-serif;outline:none;transition:.2s}.input:focus{border-color:#8fc45c;box-shadow:0 0 0 4px rgba(183,226,123,.1)}
+    fieldset{border:0;margin:25px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.option{min-height:49px;display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid rgba(207,230,209,.14);border-radius:11px;background:rgba(5,17,13,.34);color:#c3d1c4;font-size:12px;cursor:pointer}.option:has(input:checked){color:var(--green);border-color:rgba(183,226,123,.65);background:rgba(183,226,123,.09)}.option input{accent-color:#8fc45c}
+    button{height:52px;width:100%;border:0;border-radius:11px;background:var(--green);color:#172719;font:800 14px 'Manrope',sans-serif;cursor:pointer;transition:.2s}button:hover{background:#c8ef91;transform:translateY(-2px)}button:disabled{opacity:.65;cursor:wait;transform:none}.register{text-align:center;color:#91a495;font-size:12px;margin-top:22px}a{color:var(--green);font-weight:700;text-decoration:none;margin-left:4px}a:hover{text-decoration:underline}
+    @media(max-width:740px){.layout{max-width:470px;grid-template-columns:1fr;min-height:auto}.intro{padding:28px 30px;border-right:0;border-bottom:1px solid rgba(220,244,224,.12)}.copy{margin:35px 0 28px}h2{font-size:35px}.foot{margin-top:24px}.form-side{padding:38px 30px 42px}}
+    @media(max-width:390px){.options{grid-template-columns:1fr}.intro,.form-side{padding-left:22px;padding-right:22px}}
+  </style>
+</head>
+<body>
+<main class="layout">
+  <section class="intro" aria-label="Kamrapp bemutatása">
+    <div class="brand"><span class="mark" aria-hidden="true">⌂</span> kamrapp</div>
+    <div class="copy">
+      <div class="eyebrow">Okosabb háztartás</div>
+      <h2>A kamrád, <span>kézben tartva.</span></h2>
+      <p>Kövesd a készleteidet, figyeld a lejárati dátumokat, és tudd mindig, mi hiányzik otthonról.</p>
+    </div>
+    <div>
+      <div class="features"><div><span>✓</span> Átlátható otthoni készlet</div><div><span>◷</span> Figyelmeztetés a lejáró termékekre</div><div><span>⌂</span> Egyszerűbb bevásárlás és kiszállítás</div></div>
+      <div class="foot">KEVESEBB PAZARLÁS. TÖBB TUDATOSSÁG.</div>
+    </div>
+  </section>
+  <section class="form-side">
+    <div class="mini">Üdv újra itt!</div>
+    <h1>Bejelentkezés</h1>
+    <p class="sub">Lépj be a Kamrapp-fiókodba a folytatáshoz.</p>
+    <div id="notice" class="notice" role="alert" aria-live="polite"></div>
+    <form id="loginForm">
+      <div class="group"><label for="nev">Felhasználónév</label><input class="input" type="text" id="nev" name="nev" placeholder="Add meg a neved" autocomplete="username" required></div>
+      <div class="group"><label for="jelszo">Jelszó</label><input class="input" type="password" id="jelszo" name="jelszo" placeholder="Add meg a jelszavad" autocomplete="current-password" required></div>
+      <fieldset><legend>Felhasználó típusa</legend><div class="options">
+        <label class="option" for="vevo"><input type="radio" id="vevo" name="felhasznalo_tipus" value="v" required> Vevő</label>
+        <label class="option" for="futar"><input type="radio" id="futar" name="felhasznalo_tipus" value="f" required> Futár</label>
+      </div></fieldset>
+      <button id="submitButton" type="submit">Belépés a fiókomba&nbsp; →</button>
+    </form>
+    <div class="register">Még nincs fiókod? <a href="/register.html">Regisztráció</a></div>
+  </section>
+</main>
+<script>
+  const form = document.getElementById('loginForm');
+  const notice = document.getElementById('notice');
+  const submitButton = document.getElementById('submitButton');
+
+  function showMessage(message, type = 'error') {
+    notice.textContent = message;
+    notice.className = `notice show ${type}`;
+  }
+
+  const query = new URLSearchParams(window.location.search);
+  if (query.get('registered') === '1') {
+    showMessage('Sikeres regisztráció! Most már bejelentkezhetsz.', 'success');
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    notice.className = 'notice';
+    submitButton.disabled = true;
+    submitButton.textContent = 'Bejelentkezés...';
+
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        showMessage(result.message || 'Nem sikerült bejelentkezni.');
+        return;
+      }
+      window.location.assign(result.redirectUrl);
+    } catch (error) {
+      showMessage('Nem érhető el a szerver. Ellenőrizd, hogy fut-e a Kamrapp Node.js szervere.');
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Belépés a fiókomba →';
+    }
+  });
+</script>
+</body>
+</html>
